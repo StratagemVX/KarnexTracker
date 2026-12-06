@@ -1,85 +1,113 @@
-# Karnex Tracker (Momentum Workspace) — Student Academic & Habit Productivity Suite
+# KarnexTracker (`momentum-workspace`)
 
-> An integrated academic task manager, habit consistency matrix, weekly time-blocking planner, and performance analytics suite engineered for engineering students.
+A client-side React 19 + Vite 8 + Tailwind CSS 4 productivity workspace combining a dashboard, task tracker, habit tracker, assignment tracker sheet, weekly planner, and PDF/print reporting.
 
-[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Vite](https://img.shields.io/badge/Vite-5.0-646CFF.svg)](https://vitejs.dev/)
+> **Status:** Active frontend web app (`npm run lint` and `npm run build` verified passing). State persists locally in the browser via Zustand (`src/store/useAppStore.js`).
 
 ---
 
-## Executive Overview
+## Table of Contents
 
-Karnex Tracker (`KarnexTracker`) is an integrated student productivity workspace developed to help engineering and computer science students manage demanding course workloads. Built around structured time management methodologies, the application combines assignment tracking spreadsheets, daily habit compliance grids, weekly class scheduling blocks, and cumulative velocity reporting within a single cohesive dashboard.
-
----
-
-## Core Capabilities & Features
-
-### Implemented Features
-- **Assignment & Course Tracker (`AssignmentTrackerSheet.jsx`):** Spreadsheet-style course assignment table with priority flags, course tags, and due-date filters.
-- **Habit Consistency Matrix (`HabitTrackerSheet.jsx`):** Daily habit completion tracking featuring streak counters and historical compliance percentages.
-- **Weekly Block Planner (`WeeklyPlanner.jsx`):** Interactive weekly calendar grid for scheduling lectures, laboratory sessions, and focused coding sprints.
-- **Cumulative Productivity Reports (`ReportDashboard.jsx`):** Visual analytical charts tracking task completion velocity and habit retention rates.
-- **Reactive Local Storage Store (`useAppStore.js`):** Lightweight client-side persistence guaranteeing instant offline-first operation.
+- [Overview](#overview)
+- [Implemented Components](#implemented-components)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Setup & Run](#setup--run)
+- [Verification](#verification)
+- [Known Limitations](#known-limitations)
+- [Attribution](#attribution)
 
 ---
 
-## System Architecture
+## Overview
 
-```mermaid
-flowchart TD
-    Store[(useAppStore - Local Persistence)]
-    Store <--> Assignments[Assignment Tracker Sheet]
-    Store <--> Habits[Habit Matrix Tracker]
-    Store <--> Planner[Weekly Block Planner]
-    Store --> Analytics[Productivity Velocity Dashboard]
-```
+`KarnexTracker` (`momentum-workspace` in `package.json`) is a browser-based personal productivity and study tracker built with React 19, Zustand, Recharts, Framer Motion, and `jspdf` / `html2canvas` / `react-to-print` for exporting reports.
 
 ---
 
-## Directory Structure
+## Implemented Components
+
+- **Dashboard (`src/components/Dashboard.jsx`):** Overview metrics and quick navigation.
+- **Task Tracker (`src/components/TaskTracker.jsx`):** Task management backed by Zustand store.
+- **Habit Tracker & Sheet (`src/components/HabitTracker.jsx`, `src/components/HabitTrackerSheet.jsx`):** Habit logging and spreadsheet-style tracking.
+- **Assignment Tracker Sheet (`src/components/AssignmentTrackerSheet.jsx`):** Academic assignment tracking.
+- **Weekly Planner (`src/components/WeeklyPlanner.jsx`):** Weekly schedule planning.
+- **Report Dashboard (`src/components/ReportDashboard.jsx`):** Charts (`recharts`) and printable/PDF export (`jspdf`, `html2canvas`, `react-to-print`).
+
+---
+
+## Technology Stack
+
+| Layer | Technology (Verified in `package.json`) |
+|---|---|
+| UI | React `^19.2.6`, Tailwind CSS `^4.3.0`, `lucide-react` `^1.14.0`, `framer-motion` `^12.38.0` |
+| State & Dates | Zustand `^5.0.13`, `date-fns` `^4.1.0` |
+| Charts & Export | Recharts `^3.8.1`, `jspdf` `^4.2.1`, `html2canvas` `^1.4.1`, `react-to-print` `^3.3.0` |
+| Tooling | Vite `^8.0.12`, ESLint `^10.3.0` |
+
+---
+
+## Project Structure
 
 ```text
 KarnexTracker/
+├── public/
 ├── src/
 │   ├── assets/
-│   │   ├── hero.png                 # Workspace visual banner
-│   │   └── react.svg                # Static icons
 │   ├── components/
-│   │   ├── AssignmentTrackerSheet.jsx # Assignment management spreadsheet
-│   │   ├── Dashboard.jsx            # Unified dashboard view
-│   │   ├── HabitTracker.jsx         # Habit counter cards
-│   │   ├── HabitTrackerSheet.jsx    # Matrix compliance grid
-│   │   ├── ReportDashboard.jsx      # Cumulative velocity reporting
-│   │   ├── TaskTracker.jsx          # Quick-action task drawer
-│   │   └── WeeklyPlanner.jsx        # Weekly time-block scheduler
+│   │   ├── AssignmentTrackerSheet.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── HabitTracker.jsx
+│   │   ├── HabitTrackerSheet.jsx
+│   │   ├── ReportDashboard.jsx
+│   │   ├── TaskTracker.jsx
+│   │   └── WeeklyPlanner.jsx
 │   ├── store/
-│   │   └── useAppStore.js           # Reactive state and local persistence
-│   ├── App.jsx                      # Primary application component
-│   └── main.jsx                     # React DOM entrypoint
-├── public/                          # Favicon and brand assets
-├── package.json                     # Project manifest and build scripts
-└── README.md                        # Master repository technical documentation
+│   │   └── useAppStore.js
+│   ├── App.jsx
+│   └── main.jsx
+├── eslint.config.js
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
 ```
 
 ---
 
-## Setup & Installation
+## Setup & Run
 
 ```bash
-git clone https://github.com/StratagemVX/KarnexTracker.git
-cd KarnexTracker
-npm install
+npm ci
 npm run dev
 ```
 
+Other scripts:
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
 ---
 
-## Contributor Attribution & Profile
+## Verification
 
-- **Developer:** Chethan Kumar B S (`StratagemVX`)
-- **Institution:** Department of Computer Science & Engineering, MVJ College of Engineering
+Verified on Node `v22.14.0` / npm `11.14.1`:
+- `npm ci` — **Passed**
+- `npm run lint` (`eslint .`) — **Passed** (`0` errors)
+- `npm run build` (`vite build`) — **Passed** (`dist/` built in `688ms`)
+
+---
+
+## Known Limitations
+
+- No backend server or cloud sync; data is stored client-side in browser storage.
+- No automated unit or E2E test suite is configured in `package.json`.
+
+---
+
+## Attribution
+
+- **Author:** Chethan Kumar B S (`StratagemVX`)
 - **GitHub:** [https://github.com/StratagemVX](https://github.com/StratagemVX)
-- **Portfolio:** [https://chethan-kumar-portfolio.vercel.app/](https://chethan-kumar-portfolio.vercel.app/)
-- **LinkedIn:** [https://linkedin.com/in/chethan-kumar-b-s-781a002bb](https://linkedin.com/in/chethan-kumar-b-s-781a002bb)
